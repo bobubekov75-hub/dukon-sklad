@@ -6,60 +6,22 @@
 <title>Дүкөн склад</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f4f6f8;--card:#fff;--ink:#111;--muted:#667;--red:#e6261f;--blue:#0a5cff;--green:#00a05a;--amber:#ffb400;--line:#e3e6ea}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
-header{background:var(--blue);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-header h1{margin:0;font-size:22px;font-weight:800}
-nav{display:flex;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-nav button{flex:1;border:0;background:none;padding:14px 4px;font:600 16px Figtree,sans-serif;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer}
-nav button.on{color:var(--blue);border-color:var(--blue)}
-main{max-width:900px;margin:0 auto;padding:16px}
-.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px #0001}
-h2{margin:0 0 10px;font-size:20px}
-.reader{width:100%;border-radius:12px;overflow:hidden;background:#000;min-height:0}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-input,select{font:16px Figtree,sans-serif;padding:12px;border:1px solid #ccd;border-radius:10px;width:100%;background:#fff;color:var(--ink)}
-label{display:block;font-weight:600;margin:10px 0 4px}
-.btn{border:0;border-radius:10px;padding:12px 18px;font:700 16px Figtree,sans-serif;cursor:pointer;min-height:46px;background:var(--blue);color:#fff}
-.btn.g{background:var(--green)}.btn.r{background:var(--red)}.btn.w{background:#eef1f5;color:var(--ink)}
-.btn.big{width:100%;font-size:20px;padding:16px}
-.btn:disabled{opacity:.5}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}
-th{font-size:13px;color:var(--muted);font-weight:600}
-td.n,th.n{text-align:right;white-space:nowrap}
-.qty{display:inline-flex;align-items:center;gap:6px}
-.qty button{width:36px;height:36px;border-radius:8px;border:0;background:#eef1f5;font-size:20px;cursor:pointer}
-.total{font-size:30px;font-weight:800;text-align:right;margin:8px 0}
-.low{color:var(--red);font-weight:700}
-.msg{padding:10px 12px;border-radius:10px;margin:8px 0;display:none}
-.msg.ok{display:block;background:#e3f7ec;color:#05603a}.msg.err{display:block;background:#fde8e7;color:#a11}
-.hide{display:none!important}
-.modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
-.modal .card{max-width:420px;width:100%}
-.muted{color:var(--muted);font-size:14px}
-#login{max-width:400px;margin:40px auto}
-#payBox{text-align:center;margin-top:10px}
-#payQr{background:#fff;border-radius:12px;padding:8px;display:inline-block;width:260px;max-width:100%}
-#payQr svg{display:block;width:100%;height:auto}
-.payAmt{font-size:22px;font-weight:800;margin:6px 0}
-@media(max-width:600px){.hm{display:none}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header><h1>Дүкөн склад</h1><button id="logout" class="btn w hide">Чыгуу</button></header>
+<header><h1>Дүкөн склад</h1><div class="row"><button id="pwBtn" class="btn w hide">Сырсөз</button><button id="logout" class="btn w hide">Чыгуу</button></div></header>
 
 <section id="login" class="card hide">
   <h2>Кирүү</h2>
   <form id="loginForm">
     <label for="email">Email</label><input id="email" type="email" required autocomplete="username">
-    <p class="muted">Email'иңизди жазыңыз — почтаңызга кирүү шилтемеси келет. Ошол шилтемени ушул телефондон/компьютерден ачыңыз.</p>
+    <label for="pass">Сырсөз</label><input id="pass" type="password" autocomplete="current-password">
     <div id="loginMsg" class="msg"></div>
-    <button class="btn big" style="margin-top:14px">Шилтеме жөнөтүү</button>
+    <button class="btn big" style="margin-top:14px">Кирүү</button>
   </form>
+  <p class="muted" style="margin-top:14px">Сырсөзүңүз жокпу же унутуп калдыңызбы? Email'иңизди жазып, төмөнкү баскычты басыңыз — почтаңызга кирүү шилтемеси келет. Кирген соң «Сырсөз» баскычы менен сырсөз коюңуз.</p>
+  <button id="linkBtn" class="btn w" style="width:100%">Почтага шилтеме жөнөтүү</button>
 </section>
 
 <div id="app" class="hide">
@@ -139,209 +101,20 @@ td.n,th.n{text-align:right;white-space:nowrap}
   <button id="checkOk" class="btn w big" style="margin-top:8px">Жабуу</button>
 </div></div>
 
+<div id="pwModal" class="modal hide"><div class="card">
+  <h2>Сырсөз коюу</h2>
+  <p class="muted">Кийинки жолу почтасыз эле email жана ушул сырсөз менен киресиз.</p>
+  <form id="pwForm">
+    <label for="newPass">Жаңы сырсөз (кеминде 6 белги)</label><input id="newPass" type="password" minlength="6" required autocomplete="new-password">
+    <div id="pwMsg" class="msg"></div>
+    <button class="btn g big" style="margin-top:12px">Сактоо</button>
+  </form>
+  <button id="pwClose" class="btn w big" style="margin-top:8px">Жабуу</button>
+</div></div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
-<script>
-{
-// ====== МЫНА БУЛ ЖЕРГЕ ӨЗҮҢҮЗДҮН SUPABASE МААЛЫМАТЫН КОЮҢУЗ ======
-// Supabase → Project Settings → API (Data API) → Project URL жана anon public key
-const SUPABASE_URL = "https://pjlswcvvvtgrcljentun.supabase.co";
-const SUPABASE_KEY = "sb_publishable_6H76TzLZKMxNP3J8kzZo3Q_6sRD9BYR";
-// ===================================================================
-const MARKUP = 1.25;
-// Төлөм QR (MBank ELQR, Сапар Б)
-const PAY_QR = 'https://pay.payqr.kg/qr/#00020101021132440012c2c.mbank.kg01020210129967035015551302125204999953034175907Sapar%20B63043f99';
-
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money = n => (Math.round(n * 100) / 100).toLocaleString('ru-RU', {maximumFractionDigits: 2});
-const salePrice = cost => Math.round(cost * MARKUP * 100) / 100;
-function show(el, text, ok) { el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'err'); }
-
-if (!SUPABASE_URL.includes('supabase.co')) {
-  document.body.innerHTML = '<main><div class="card"><h2>Орнотуу керек</h2><p>index.html файлынын ичинде SUPABASE_URL жана SUPABASE_KEY жазылган эмес.</p></div></main>';
-  throw new Error('config');
-}
-const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-// ---------- Кирүү ----------
-async function boot() {
-  const { data } = await db.auth.getSession();
-  const logged = !!data.session;
-  $('login').classList.toggle('hide', logged);
-  $('app').classList.toggle('hide', !logged);
-  $('logout').classList.toggle('hide', !logged);
-}
-$('loginForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const { error } = await db.auth.signInWithOtp({
-    email: $('email').value.trim(),
-    options: { shouldCreateUser: false, emailRedirectTo: location.origin }
-  });
-  if (error) return show($('loginMsg'), 'Жөнөтүлгөн жок: ' + error.message, false);
-  show($('loginMsg'), 'Почтаңызды текшериңиз (Спам папкасын да). Каттагы шилтемени басыңыз.', true);
-});
-$('logout').onclick = async () => { await stopCam(); await db.auth.signOut(); boot(); };
-
-// ---------- Бөлүмдөр ----------
-let tab = 'sell';
-document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
-  tab = b.dataset.tab;
-  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
-  ['sell', 'recv', 'stock'].forEach(t => $(t).classList.toggle('hide', t !== tab));
-  $('scanCard').classList.toggle('hide', tab === 'stock');
-  if (tab === 'stock') { stopCam(); loadStock(); }
-});
-
-// ---------- Сканер ----------
-let qr = null, camOn = false, lastCode = '', lastTime = 0;
-async function startCam() {
-  qr = qr || new Html5Qrcode('reader');
-  try {
-    await qr.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 260, height: 160 } }, onScan);
-    camOn = true; $('camBtn').textContent = '⏹ Камераны жабуу';
-  } catch (err) {
-    show($('scanMsg'), 'Камера ачылган жок. Браузерге камерага уруксат бериңиз (сайт https болушу керек).', false);
-  }
-}
-async function stopCam() {
-  if (qr && camOn) { try { await qr.stop(); } catch (_) {} }
-  camOn = false; $('camBtn').textContent = '📷 Камераны ачуу';
-}
-$('camBtn').onclick = () => camOn ? stopCam() : startCam();
-$('manualBtn').onclick = () => { const c = $('manual').value.trim(); if (c) { onScan(c, true); $('manual').value = ''; } };
-$('manual').addEventListener('keydown', e => { if (e.key === 'Enter') $('manualBtn').click(); });
-
-function onScan(code, force) {
-  const now = Date.now();
-  if (!force && code === lastCode && now - lastTime < 2000) return; // бир товарды кайра-кайра окубасын
-  lastCode = code; lastTime = now;
-  if (navigator.vibrate) navigator.vibrate(80);
-  if (tab === 'sell') addToCart(code);
-  else if (tab === 'recv') fillReceive(code);
-}
-
-async function findProduct(code) {
-  const { data, error } = await db.from('products').select('*').eq('code', code).maybeSingle();
-  if (error) throw error;
-  return data;
-}
-
-// ---------- Сатуу ----------
-let cart = []; // {code,name,cost,qty,stock}
-async function addToCart(code) {
-  try {
-    const p = await findProduct(code);
-    if (!p) return show($('scanMsg'), `Бул код базада жок: ${code}. Адегенде «Кабыл алуу» бөлүмүндө киргизиңиз.`, false);
-    const item = cart.find(i => i.code === code);
-    const inCart = item ? item.qty : 0;
-    if (inCart + 1 > p.quantity) return show($('scanMsg'), `«${p.name}» складта жетишсиз (бар: ${p.quantity})`, false);
-    if (item) item.qty++;
-    else cart.push({ code, name: p.name, cost: Number(p.cost_price), qty: 1, stock: p.quantity });
-    show($('scanMsg'), `${p.name} — ${money(salePrice(p.cost_price))} сом ✔`, true);
-    renderCart();
-  } catch (e) { show($('scanMsg'), 'Ката: ' + e.message, false); }
-}
-function renderCart() {
-  let sum = 0;
-  $('cart').innerHTML = cart.map((i, k) => {
-    const pr = salePrice(i.cost), line = pr * i.qty; sum += line;
-    return `<tr><td>${esc(i.name)}</td><td class="n">${money(pr)}</td>
-      <td class="n"><span class="qty"><button data-k="${k}" data-d="-1">−</button>${i.qty}<button data-k="${k}" data-d="1">+</button></span></td>
-      <td class="n">${money(line)}</td></tr>`;
-  }).join('');
-  $('sum').textContent = money(sum);
-  $('cartEmpty').classList.toggle('hide', cart.length > 0);
-  $('countBtn').disabled = cart.length === 0;
-}
-$('cart').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  const i = cart[+b.dataset.k], d = +b.dataset.d;
-  if (d > 0 && i.qty + 1 > i.stock) return show($('scanMsg'), `Складта ${i.stock} гана бар`, false);
-  i.qty += d;
-  if (i.qty <= 0) cart.splice(+b.dataset.k, 1);
-  renderCart();
-});
-$('clearBtn').onclick = () => { cart = []; renderCart(); };
-
-$('countBtn').onclick = async () => {
-  $('countBtn').disabled = true;
-  const items = cart.map(i => ({ code: i.code, qty: i.qty }));
-  const { data, error } = await db.rpc('sell', { items });
-  if (error) { show($('scanMsg'), 'Сатылган жок: ' + error.message, false); $('countBtn').disabled = false; return; }
-  $('checkBody').innerHTML = '<table>' + cart.map(i =>
-    `<tr><td>${esc(i.name)} × ${i.qty}</td><td class="n">${money(salePrice(i.cost) * i.qty)}</td></tr>`).join('') + '</table>';
-  $('checkSum').textContent = money(Number(data));
-  $('payAmt').textContent = money(Number(data));
-  $('payBox').classList.add('hide'); $('payBtn').classList.remove('hide');
-  $('check').classList.remove('hide');
-  cart = []; renderCart();
-};
-$('checkOk').onclick = () => $('check').classList.add('hide');
-$('payBtn').onclick = () => {
-  if (!$('payQr').firstChild) {
-    const q = qrcode(0, 'M'); q.addData(PAY_QR); q.make();
-    $('payQr').innerHTML = q.createSvgTag({ cellSize: 6, margin: 3, scalable: true });
-  }
-  $('payBtn').classList.add('hide');
-  $('payBox').classList.remove('hide');
-};
-
-// ---------- Кабыл алуу ----------
-async function fillReceive(code) {
-  $('rCode').value = code;
-  try {
-    const p = await findProduct(code);
-    if (p) {
-      $('rName').value = p.name; $('rCat').value = p.category || 'Башка'; $('rCost').value = p.cost_price;
-      $('rInfo').textContent = `Бул товар базада бар. Складта азыр: ${p.quantity} даана. Канча кошулганын жазыңыз.`;
-    } else {
-      $('rName').value = ''; $('rCost').value = '';
-      $('rInfo').textContent = 'Жаңы товар — атын жана баасын жазыңыз.';
-      $('rName').focus();
-    }
-    $('rQty').value = 1; updateSale();
-  } catch (e) { show($('recvMsg'), 'Ката: ' + e.message, false); }
-}
-function updateSale() { $('rSale').textContent = money(salePrice(Number($('rCost').value) || 0)); }
-$('rCost').addEventListener('input', updateSale);
-$('rCode').addEventListener('change', () => { const c = $('rCode').value.trim(); if (c) fillReceive(c); });
-
-$('recvForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const args = {
-    p_code: $('rCode').value.trim(), p_name: $('rName').value.trim(), p_category: $('rCat').value,
-    p_cost: Number($('rCost').value), p_qty: parseInt($('rQty').value, 10)
-  };
-  const { error } = await db.rpc('receive', args);
-  if (error) return show($('recvMsg'), 'Сакталган жок: ' + error.message, false);
-  show($('recvMsg'), `✔ «${args.p_name}» +${args.p_qty} даана складка кошулду`, true);
-  $('recvForm').reset(); $('rInfo').textContent = ''; updateSale();
-});
-
-// ---------- Склад ----------
-let products = [];
-async function loadStock() {
-  const { data, error } = await db.from('products').select('*').order('name');
-  if (error) { $('stockBody').innerHTML = `<tr><td colspan="5">Ката: ${esc(error.message)}</td></tr>`; return; }
-  products = data; renderStock();
-}
-function renderStock() {
-  const q = $('search').value.trim().toLowerCase();
-  const list = products.filter(p => !q || p.name.toLowerCase().includes(q) || p.code.includes(q));
-  $('stockBody').innerHTML = list.map(p => `<tr>
-    <td>${esc(p.name)}<div class="muted">${esc(p.code)}</div></td><td class="hm">${esc(p.category)}</td>
-    <td class="n">${money(p.cost_price)}</td><td class="n"><b>${money(salePrice(p.cost_price))}</b></td>
-    <td class="n ${p.quantity <= 3 ? 'low' : ''}">${p.quantity}</td></tr>`).join('')
-    || '<tr><td colspan="5" class="muted">Товар жок</td></tr>';
-}
-$('search').addEventListener('input', renderStock);
-$('reload').onclick = loadStock;
-
-db.auth.onAuthStateChange(() => boot());
-boot();
-}
-</script>
+<script src="app.js"></script>
 </body>
 </html>
